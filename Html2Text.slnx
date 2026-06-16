@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Html2Text/Html2Text.csproj" />
+  <Project Path="Html2Text.Tests/Html2Text.Tests.csproj" />
+</Solution>
