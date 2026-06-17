@@ -1,15 +1,13 @@
-name: Publish NuGet
+name: CI
 
 on:
   push:
-    tags:
-      - 'v*'
 
 permissions:
   contents: read
 
 jobs:
-  publish:
+  test:
     runs-on: ubuntu-latest
 
     steps:
@@ -27,8 +25,33 @@ jobs:
       - name: Test
         run: dotnet test Html2Text.slnx --configuration Release --no-restore
 
+  publish:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore
+        run: dotnet restore Html2Text/Html2Text.csproj --no-dependencies
+
       - name: Pack
         run: dotnet pack Html2Text/Html2Text.csproj --configuration Release --no-restore --output artifacts -p:ContinuousIntegrationBuild=true
 
+      - name: NuGet login
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
       - name: Publish
-        run: dotnet nuget push "artifacts/*.nupkg" --api-key "${{ secrets.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
+        run: dotnet nuget push "artifacts/*.nupkg" --api-key ${{ steps.login.outputs.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
