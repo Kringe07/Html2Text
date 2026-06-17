@@ -4,8 +4,8 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <PackageId>Html2Text</PackageId>
-    <Version>0.1.0</Version>
+    <PackageId>HtmlToText</PackageId>
+    <Version>0.3.0</Version>
     <Authors>Kris</Authors>
     <Description>Simple HTML to text converter for .NET 10.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
